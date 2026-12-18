@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.WYRE-AI/clio-mcp",
+  "title": "Clio Manage",
+  "description": "MCP server for Clio Manage: matters, contacts, activities, tasks, documents, calendar, and bills.",
+  "repository": {
+    "url": "https://github.com/WYRE-AI/clio-mcp",
+    "source": "github"
+  },
+  "version": "0.0.0",
+  "websiteUrl": "https://github.com/WYRE-AI/clio-mcp",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/wyre-ai/clio-mcp:0.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CLIO_ACCESS_TOKEN",
+          "description": "Clio OAuth bearer access token (Clio is OAuth-only; there is no static API key)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CLIO_REFRESH_TOKEN",
+          "description": "Optional OAuth refresh token; enables automatic refresh-on-401 (needs CLIO_CLIENT_ID and CLIO_CLIENT_SECRET)",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CLIO_CLIENT_ID",
+          "description": "Optional Clio OAuth client id, required alongside a refresh token",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "CLIO_CLIENT_SECRET",
+          "description": "Optional Clio OAuth client secret, required alongside a refresh token",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CLIO_REGION",
+          "description": "Clio region: us, ca, eu, or au",
+          "isRequired": false,
+          "default": "us",
+          "format": "string"
+        },
+        {
+          "name": "MCP_TRANSPORT",
+          "description": "Transport mode for the server. Set to 'stdio' for local CLI use; the image defaults to 'http' for gateway hosting.",
+          "isRequired": false,
+          "default": "stdio",
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
